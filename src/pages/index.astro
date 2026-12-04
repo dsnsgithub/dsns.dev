@@ -5,10 +5,11 @@ import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import scheduliIcon from "../assets/schedule.svg";
 import betterHudIcon from "../assets/betterhud.png";
+import dolphinClientIcon from "../assets/dolphinclient.png";
+import percolationIcon from "../assets/percolation.webp";
 import { Icon } from "astro-icon/components";
 import DiscordStatus from "../components/DiscordStatus.tsx";
-import GithubFeed from "../components/GithubFeed.astro";
-import GithubFeedSkeleton from "../components/GithubFeedSkeleton.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 ---
 
 <Layout title="dsns.dev" description="Check out what I do, and explore some of my projects.">
@@ -71,10 +72,45 @@ import GithubFeedSkeleton from "../components/GithubFeedSkeleton.astro";
 		</div>
 
 		<div class="m-2 rounded-lg bg-viola-100 p-6 shadow-lg lg:p-8">
-			<h2 class="mb-6 text-2xl font-bold">GitHub Feed</h2>
-			<GithubFeed server:defer>
-				<GithubFeedSkeleton slot="fallback" />
-			</GithubFeed>
+			<h2 class="mb-6 text-2xl font-bold">Featured Projects</h2>
+
+			<div class="flex flex-col gap-4">
+				<ProjectCard
+					title="Homelab"
+					url="https://github.com/dsnsgithub/homelab"
+					description="A highly available Talos Kubernetes cluster for my self-hosted services, managed with GitOps through Argo CD."
+					tags={["Kubernetes", "Argo CD"]}
+				>
+					<div>
+						<Icon name="mdi:kubernetes" class="aspect-square h-[96px] w-[96px] basis-1/5 rounded-xl bg-viola-200 p-7 text-3xl text-viola-600 md:h-[128px] md:w-[128px]" />
+					</div>
+				</ProjectCard>
+
+				<ProjectCard title="Dolphin Client" url="https://github.com/dsnsgithub/DolphinClient" description="An insanely optimized Minecraft client for Hypixel 1.8.9, built on Fabric with backported modern optimizations." tags={["Java", "Minecraft"]}>
+					<div>
+						<Image src={dolphinClientIcon} alt="Dolphin Client Icon" width={128} class="aspect-square h-[96px] w-[96px] rounded-xl bg-viola-200 object-contain p-4 md:h-[128px] md:w-[128px]" />
+					</div>
+				</ProjectCard>
+
+				<ProjectCard
+					title="Percolation Bounds in Lean"
+					url="https://github.com/dsnsgithub/percolation-lean"
+					description="Formally verified bounds of 0.56275 to 0.6275 for the site percolation threshold on the square lattice."
+					tags={["Lean", "Mathlib"]}
+				>
+					<div>
+						<img
+							src={percolationIcon.src}
+							alt="Percolation Bounds Icon"
+							width={128}
+							height={128}
+							class="aspect-square h-[96px] w-[96px] rounded-xl bg-viola-200 object-contain p-3 md:h-[128px] md:w-[128px]"
+							style="image-rendering: pixelated;"
+							loading="lazy"
+						/>
+					</div>
+				</ProjectCard>
+			</div>
 		</div>
 	</div>
 </Layout>
