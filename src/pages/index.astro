@@ -75,17 +75,6 @@ import ProjectCard from "../components/ProjectCard.astro";
 			<h2 class="mb-6 text-2xl font-bold">Active Projects</h2>
 
 			<div class="flex flex-col gap-4">
-				<ProjectCard
-					title="Kubernetes Homelab"
-					url="https://github.com/dsnsgithub/homelab"
-					description="A highly available Talos Kubernetes cluster for my self-hosted services, managed with GitOps through Argo CD."
-					tags={["Kubernetes", "Argo CD"]}
-				>
-					<div>
-						<Icon name="mdi:kubernetes" class="aspect-square h-[96px] w-[96px] basis-1/5 rounded-xl bg-viola-200 p-7 text-3xl text-viola-600 md:h-[128px] md:w-[128px]" />
-					</div>
-				</ProjectCard>
-
 				<ProjectCard title="Dolphin Client" url="https://github.com/dsnsgithub/DolphinClient" description="An insanely optimized Minecraft client for Hypixel 1.8.9, built on Fabric with backported modern optimizations." tags={["Java", "Minecraft"]}>
 					<div>
 						<Image src={dolphinClientIcon} alt="Dolphin Client Icon" width={128} class="aspect-square h-[96px] w-[96px] rounded-xl bg-viola-200 object-contain p-4 md:h-[128px] md:w-[128px]" />
@@ -108,6 +97,17 @@ import ProjectCard from "../components/ProjectCard.astro";
 							style="image-rendering: pixelated;"
 							loading="lazy"
 						/>
+					</div>
+				</ProjectCard>
+
+				<ProjectCard
+					title="Kubernetes Homelab"
+					url="https://github.com/dsnsgithub/homelab"
+					description="A highly available Talos Kubernetes cluster for my self-hosted services, managed with GitOps through Argo CD."
+					tags={["Kubernetes", "Argo CD"]}
+				>
+					<div>
+						<Icon name="mdi:kubernetes" class="aspect-square h-[96px] w-[96px] basis-1/5 rounded-xl bg-viola-200 p-7 text-3xl text-viola-600 md:h-[128px] md:w-[128px]" />
 					</div>
 				</ProjectCard>
 			</div>
