@@ -3,7 +3,7 @@ export const prerender = false;
 
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
-import scheduliIcon from "../assets/schedule.svg";
+import seungLogo from "../assets/seal.svg";
 import betterHudIcon from "../assets/betterhud.png";
 import dolphinClientIcon from "../assets/dolphinclient.png";
 import percolationIcon from "../assets/percolation.webp";
@@ -35,25 +35,25 @@ import ProjectCard from "../components/ProjectCard.astro";
 				<DiscordStatus client:idle />
 			</div>
 			<div class="m-2 basis-2/3 rounded-lg bg-viola-100 p-8 shadow-lg">
-				<h2 class="mb-4 text-2xl font-bold">Major Projects</h2>
+				<h2 class="mb-4 text-2xl font-bold">Active Projects</h2>
 
 				<div class="flex flex-col gap-4">
 					<a
-						href="https://scheduli.dsns.dev/"
+						href="https://seung.dev"
 						class="flex flex-col items-center gap-10 rounded-xl bg-viola-50 p-8 shadow-lg duration-500 hover:scale-[1.01] hover:transition hover:duration-500 sm:flex-row"
 					>
 						<Image
-							src={scheduliIcon}
-							alt="Scheduli Icon"
-							width={96}
-							class="aspect-square h-[96px] w-[96px] basis-1/5 rounded-xl bg-[#ddeff0] p-4 md:h-[128px] md:w-[128px]"
+							src={seungLogo}
+							alt="seung.dev logo"
+							width={128}
+							class="aspect-square h-[96px] w-[96px] basis-1/5 rounded-xl bg-viola-200 object-contain p-4 md:h-[128px] md:w-[128px]"
 							loading={"eager"}
 							fetchpriority="high"
 						/>
 
 						<div class="flex basis-4/5 flex-col">
-							<p class="mb-2 text-xl font-bold">Scheduli</p>
-							<div>An app to track complicated school schedules, even during the most chaotic days.</div>
+							<p class="mb-2 text-xl font-bold">seung.dev</p>
+							<div>An interactive island world exploring the Seung family and their history.</div>
 						</div>
 					</a>
 					<a
@@ -64,7 +64,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 
 						<div class="flex basis-4/5 flex-col">
 							<p class="mb-2 text-xl font-bold">BetterHUD</p>
-							<p>A Minecraft Fabric mod providing a HUD with essential information.</p>
+							<p>A Minecraft Fabric mod providing a HUD with essential information, with 13,000+ downloads on Modrinth.</p>
 						</div>
 					</a>
 				</div>
@@ -72,7 +72,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 		</div>
 
 		<div class="m-2 rounded-lg bg-viola-100 p-6 shadow-lg lg:p-8">
-			<h2 class="mb-6 text-2xl font-bold">Active Projects</h2>
+			<h2 class="mb-6 text-2xl font-bold">Pinned Projects</h2>
 
 			<div class="flex flex-col gap-4">
 				<ProjectCard title="Dolphin Client" url="https://github.com/dsnsgithub/DolphinClient" description="An insanely optimized Minecraft client for Hypixel 1.8.9, built on Fabric with backported modern optimizations." tags={["Java", "Minecraft"]}>
@@ -97,6 +97,17 @@ import ProjectCard from "../components/ProjectCard.astro";
 							style="image-rendering: pixelated;"
 							loading="lazy"
 						/>
+					</div>
+				</ProjectCard>
+
+				<ProjectCard
+					title="Mango LLM"
+					url="https://github.com/dsnsgithub/mango-llm"
+					description="A work-in-progress LLM built from scratch in Python to generate coherent English text."
+					tags={["Python", "PyTorch"]}
+				>
+					<div class="flex aspect-square h-[96px] w-[96px] items-center justify-center rounded-xl bg-viola-200 md:h-[128px] md:w-[128px]">
+						<span class="text-5xl">🥭</span>
 					</div>
 				</ProjectCard>
 			</div>
