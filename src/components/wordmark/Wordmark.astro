@@ -1,19 +1,31 @@
 ---
-import { ASCENT, HEIGHT, WIDTH, frame } from "./frame";
+import { ASCENT, DURATION, HEIGHT, frame, widthAt } from "./frame";
 ---
 
 <h1 class="text-[21px] lg:text-[27px]">
 	<span class="sr-only">Dominic Newton Seung</span>
-	<svg data-wordmark class="block overflow-visible text-black" style={`height:${HEIGHT / 1000}em`} viewBox={`0 ${-ASCENT} ${WIDTH} ${HEIGHT}`} fill="currentColor" aria-hidden="true">
+	<!--
+		On phones the logo is centered, so its width follows the text. Elsewhere it keeps the width of the resting name:
+		a link that shrinks while it's hovered would lose the hover and flicker.
+	-->
+	<svg
+		data-wordmark
+		class="block w-[--current-width] overflow-visible text-black sm:w-[--resting-width]"
+		style={`height:${HEIGHT / 1000}em;--current-width:${widthAt(0)}em;--resting-width:${widthAt(DURATION)}em`}
+		viewBox={`0 ${-ASCENT} ${HEIGHT} ${HEIGHT}`}
+		preserveAspectRatio="xMinYMin"
+		fill="currentColor"
+		aria-hidden="true"
+	>
 		{frame(0).map(({ d, transform, opacity, halo }) => <path d={d} transform={transform} opacity={opacity} class:list={[halo && "stroke-viola-100 [paint-order:stroke] [stroke-width:80]"]} />)}
 	</svg>
 </h1>
 
 <script>
-	import { DURATION, frame } from "./frame";
+	import { DURATION, frame, widthAt } from "./frame";
 
 	const READ_DOMAIN_FIRST = 700;
-	const REWIND_SPEED = 1.6;
+	const REWIND_SPEED = 2;
 
 	const wordmark = document.querySelector<SVGElement>("[data-wordmark]")!;
 	const paths = [...wordmark.querySelectorAll("path")];
@@ -23,12 +35,14 @@ import { ASCENT, HEIGHT, WIDTH, frame } from "./frame";
 	let direction = 1;
 	let previous: number | undefined;
 
-	const draw = () =>
+	const draw = () => {
+		wordmark.style.setProperty("--current-width", `${widthAt(time)}em`);
 		frame(time).forEach(({ d, transform, opacity }, i) => {
 			paths[i].setAttribute("d", d);
 			paths[i].setAttribute("transform", transform);
 			paths[i].setAttribute("opacity", String(opacity));
 		});
+	};
 
 	const tick = (now: number) => {
 		// Capped so a background tab or a slow frame resumes smoothly instead of skipping ahead.
