@@ -5,6 +5,9 @@ import glyphs from "./glyphs.json";
 // Scene 1 unfolds "ds" into "Dominic Seung". Both s's become the same S, ".dev" is recycled into letters the name
 // needs, and the n tucks itself into the gap between the words.
 // Scene 2 opens that n up into "Newton", which pushes "Seung" aside.
+//
+// glyphs.json holds DM Sans outlines: bold for the domain and initials, regular for the rest. Each morph is a pair of
+// outlines with the same number of points, so blending them point by point turns one letter into the other.
 const NEWTON_ENTERS = 1250;
 
 export const DURATION = 2090;
