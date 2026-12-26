@@ -1,88 +1,182 @@
-\documentclass{resume} % Use the custom resume.cls style
+%-------------------------
+% Resume in Latex
+% Based on: Jake Gutierrez's template
+%------------------------
 
-\usepackage[left=0.4 in,top=0.4in,right=0.4 in,bottom=0.4in]{geometry} % Document margins
-\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
-\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
-\name{Dominic Seung} % Your name
-% You can merge both of these into a single line, if you do not have a website.
-\address{+1(925)-967-1744 \\ Irvine, CA • San Ramon, CA}
-\address{\href{mailto:dominic@seung.dev}{dominic@seung.dev} \\ \href{https://www.linkedin.com/in/dominicseung}{LinkedIn} \\ \href{https://github.com/dsnsgithub}{GitHub} \\ \href{https://seung.dev}{Portfolio}}  %
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%
 
 \begin{document}
 
-%----------------------------------------------------------------------------------------
-%	OBJECTIVE
-%----------------------------------------------------------------------------------------
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Dominic Seung} \\ \vspace{1pt}
+    \href{mailto:dominic@seung.dev}{dominic@seung.dev} $|$
+    \href{https://www.linkedin.com/in/dominicseung}{linkedin.com/in/dominicseung} $|$
+    \href{https://github.com/dsnsgithub}{github.com/dsnsgithub} $|$
+    \href{https://dsns.dev/}{dsns.dev}
+\end{center}
 
-\begin{rSection}{SUMMARY}
-
-{18-year-old full-stack software developer and computer science student at UC Irvine.
-
-
-\end{rSection}
-%----------------------------------------------------------------------------------------
-%	EDUCATION SECTION
-%----------------------------------------------------------------------------------------
-
-\begin{rSection}{Education}
-
-{\bf Bachelor of Science in Computer Science}, University of California, Irvine \hfill {Expected June 2028}
-
-{\bf High School Diploma}, Dougherty Valley High School \hfill {2021 - 2025}\\
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of California, Irvine}{Irvine, CA}
+      {B.S. in Computer Science, Honors}{Sep 2025 -- Jun 2029}
+      \resumeItemListStart
+        \resumeItem{Dean's Honor List}
+        \resumeItem{\textbf{AWS Certified Cloud Practitioner} $\cdot$ Issued August 2026 $\cdot$ \href{https://cp.certmetrics.com/amazon/en/public/verify/credential/a1341476434f4336a6dfeae447df369f}{Verify credential}}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
 
-\end{rSection}
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
 
-%----------------------------------------------------------------------------------------
-% TECHINICAL STRENGTHS
-%----------------------------------------------------------------------------------------
-\begin{rSection}{SKILLS}
+    \resumeSubheading
+      {Software Developer}{Sep 2025 -- Present}
+      {UCI ICS Student Council --- AntAlmanac}{Irvine, CA}
+      \resumeItemListStart
+        \resumeItem{Authored 30+ merged PRs to AntAlmanac, a React/TypeScript course planner with 17,000 monthly active users}
+        \resumeItem{Shipped user-facing features and fixes: schedule section color themes, search-state persistence, calendar export, course-list loading skeletons, and development containers for new-contributor onboarding}
+        \resumeItem{Migrated from Vite to Next.js; migrated linting from ESLint to Rust-based Oxlint/Oxfmt and fixed SST deployment locks blocking concurrent CI deploys}
+        \resumeItem{Found and fixed two critical Planner authorization bugs that let a signed-in user write into, or delete from, other users' roadmaps}
+      \resumeItemListEnd
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Languages & JavaScript/Typescript, HTML/CSS, Python, and Java
-\\
-Frameworks & React, React Native/Expo, Next.js, Astro, and Svelte
-\\
-Tools and Technologies & Git, Swift, Java, Linux, and Docker
-\end{tabular}\\
-\end{rSection}
+    \resumeSubheading
+      {Creator \& Developer}{Sep 2024 -- Present}
+      {Scheduli --- Cross-Platform Schedule App}{Web, iOS, Android}
+      \resumeItemListStart
+        \resumeItem{Designed and shipped Scheduli to the Apple App Store and Google Play, reaching 600+ mobile downloads}
+        \resumeItem{Built it with Next.js, React Native, Expo, and SwiftUI widgets, sharing widget data through App Groups and custom Expo native modules}
+        \resumeItem{Built end-to-end mobile CI/CD with Maestro for automated UI testing on iOS and Android, plus push-notification scheduling for routines and progress alerts}
+      \resumeItemListEnd
 
-\begin{rSection}{EXPERIENCE}
+  \resumeSubHeadingListEnd
 
-\textbf{Projects Committee Member} \hfill 2025 -- Present\\
-Information and Computer Science Student Council \hfill \textit{UC Irvine}
- \begin{itemize}
-    \itemsep -3pt {}
-     \item Facilitated development of AntAlmanac (10,000+ users), a schedule planner for UC Irvine. \href{https://github.com/icssc/AntAlmanac}{GitHub} | \href{https://antalmanac.com}{Website}
-     \item Collaborated with council members and project leads to fix bugs and build upon a mature codebase.
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Kubernetes Homelab} $|$ \emph{Talos, Argo CD, Helm, kube-vip}}{2026 -- Present}
+          \resumeItemListStart
+            \resumeItem{Built and maintain a highly available Talos Kubernetes cluster, deployed with GitOps through Argo CD and Helm charts, with kube-vip for load balancing and virtual IPs}
+            \resumeItem{Runs on Proxmox and UTM virtual machines, with a backup on AWS; stateless services including a Minecraft proxy, V2Ray, and Traefik are replicated across two nodes}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Mango LLM} $|$ \emph{PyTorch, CUDA, SLURM}}{}
+          \resumeItemListStart
+            \resumeItem{Built a 16M-parameter transformer language model from scratch in PyTorch, implementing multi-head attention, MLP blocks, and cross-entropy loss without \texttt{nn.MultiheadAttention} or other prebuilt modules}
+            \resumeItem{Trained on TinyStories with SLURM-scheduled jobs and CUDA acceleration, generating coherent English narratives}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{BetterHUD} $|$ \emph{Java, Minecraft Fabric API}}{}
+          \resumeItemListStart
+            \resumeItem{Built and maintain a Minecraft Fabric mod with 13,000+ downloads on Modrinth that adds configurable HUD displays for coordinates, FPS, durability, and more}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------OPEN SOURCE-----------
+\section{Open Source Contributions}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Schoology Plus} $|$ \emph{Chrome Extension, 200,000+ Users}}{}
+          \resumeItemListStart
+            \resumeItem{Fixed grade-calculation bugs in the What-If Grades feature, including incorrect handling of ungraded assignments and percentage-display errors}
+            \resumeItem{Patched the Calculate Minimum Grade tool, resolving a zero-score edge case and excessive decimal precision in computed grades}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, Java, Swift, HTML/CSS} \\
+     \textbf{Frameworks \& Libraries}{: React, React Native, Next.js, Expo, Astro, Svelte, SwiftUI, Tailwind CSS, PyTorch} \\
+     \textbf{Tools \& Infrastructure}{: Git, Docker, Kubernetes, Talos, Argo CD, Linux, AWS, Proxmox, SST, SLURM, Vite, Playwright, Maestro} \\
+    }}
  \end{itemize}
 
-\textbf{Web Developer} \hfill 2021 -- 2023\\
-TruthBeTold (High School Club) \hfill \textit{San Ramon, CA}
- \begin{itemize}
-    \itemsep -3pt {}
-     \item Developed club website for algorithm-focused initiative combating online misinformation via sentiment and bias analysis.
-     \item Added new pages: How It Works, Meet Our Team, Why TBT. \href{https://github.com/SanjitRao/truthBeTold}{GitHub} | \href{https://github.com/SanjitRao/truthBeTold/pull/3}{PR \#3} | \href{https://truthbetold.dsns.dev/}{Website}
- \end{itemize}
-
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-%	PROJECTS SECTION
-%----------------------------------------------------------------------------------------
-
-\begin{rSection}{PROJECTS}
-\vspace{-1.25em}
-\item \textbf{Scheduli – School Schedule Website and Mobile App.} {Cross-platform app managing complex school schedules with customizable routines, real-time widgets, and progress notifications. Built with Next.js/React/Tailwind (web) and React Native/Expo/Swift (mobile). Available on web, Android, and iOS. \href{https://scheduli.dsns.dev}{Scheduli} | \href{https://github.com/dsnsgithub/scheduli}{GitHub}}
-\item \textbf{BetterHUD – Minecraft Fabric Mod.} {Java-based Minecraft Fabric mod with 13,000+ downloads on Modrinth. \href{https://modrinth.com/mod/betterhudfabric}{Modrinth} | \href{https://github.com/dsnsgithub/BetterHUD}{GitHub}}
-\item \textbf{Personal Portfolio Website (dsns.dev).} {Showcase site built with Astro, integrating React and Svelte components for performance and interactivity. \href{https://dsns.dev}{dsns.dev} | \href{https://github.com/dsnsgithub/dsns.dev}{GitHub}}
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-\begin{rSection}{Open Source Contributions}
-\vspace{-1.25em}
-\item \textbf{Plannter – High School Planner App.} {Collaborated on high school course planner built with Next.js/React. \href{https://plannter.jakeo.dev}{Plannter} | \href{https://github.com/jakeo-dev/plannter}{GitHub} | \href{https://github.com/jakeo-dev/plannter/pull/3}{Pull Request}}
-\item \textbf{Schoology Plus – Chrome Extension (200,000+ Users).} {Contributed bug fixes, style improvements, and What-If grade enhancements. \href{https://github.com/aopell/SchoologyPlus/pull/292}{PR \#292} | \href{https://github.com/aopell/SchoologyPlus/pull/298}{PR \#298} | \href{https://github.com/aopell/SchoologyPlus/pull/326}{PR \#326} | \href{https://github.com/aopell/SchoologyPlus/pull/328}{PR \#328}}
-\end{rSection}
-
-\end{document}}
+%-------------------------------------------
+\end{document}
