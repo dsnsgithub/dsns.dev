@@ -18,8 +18,14 @@ const { title, url, description, tags } = Astro.props;
 			<div>{description}</div>
 		</div>
 
-		<div class="flex flex-row gap-3">
-			{tags.map((tag) => <div class="rounded-lg bg-viola-200 p-2 px-3 text-sm">{tag}</div>)}
-		</div>
+		{
+			tags.length > 0 && (
+				<div class="flex flex-row gap-3">
+					{tags.map((tag) => (
+						<div class="rounded-lg bg-viola-200 p-2 px-3 text-sm">{tag}</div>
+					))}
+				</div>
+			)
+		}
 	</div>
 </a>
