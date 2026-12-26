@@ -4,14 +4,13 @@ import profilePicture from "../assets/kirby.svg";
 
 import NavButton from "./NavButton.astro";
 import SocialButton from "./SocialButton.astro";
+import Wordmark from "./wordmark/Wordmark.astro";
 ---
 
 <nav class="mb-10 flex flex-col items-center justify-between gap-2 rounded-xl bg-viola-100 px-5 py-6 shadow-lg sm:flex-row sm:px-10">
-	<a class="flex flex-row items-center gap-3 sm:gap-5" href="/">
+	<a class="flex flex-row items-center gap-3 sm:gap-5" href="/" transition:persist="logo">
 		<Image src={profilePicture} alt="kirby" class="rounded-full" width={48} loading={"eager"} />
-		<h1 class="whitespace-nowrap text-xl font-medium text-viola-950/70 lg:text-[26px]">
-			<span class="font-extrabold text-black">D</span>ominic <span class="font-extrabold text-black">N</span>ewton <span class="font-extrabold text-black">S</span>eung
-		</h1>
+		<Wordmark />
 	</a>
 
 	<div class="flex flex-row items-center gap-2 md:gap-5">
