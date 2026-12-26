@@ -6,15 +6,10 @@ import NavButton from "./NavButton.astro";
 import SocialButton from "./SocialButton.astro";
 ---
 
-<nav class="mb-10 flex flex-col items-center justify-between gap-2 rounded-xl bg-viola-100 px-10 py-6 shadow-lg sm:flex-row">
-	<a class="flex flex-row items-center gap-5" href="/">
+<nav class="mb-10 flex flex-col items-center justify-between gap-2 rounded-xl bg-viola-100 px-5 py-6 shadow-lg sm:flex-row sm:px-10">
+	<a class="flex flex-row items-center gap-3 sm:gap-5" href="/">
 		<Image src={profilePicture} alt="kirby" class="rounded-full" width={48} loading={"eager"} />
-		<div>
-			<h1 class="text-3xl font-bold leading-none"><span class="text-viola-600">d</span>s<span class="text-viola-600">ns</span>.dev</h1>
-			<p class="mt-1 whitespace-nowrap text-xs leading-none tracking-[0.01em]">
-				<span class="text-viola-600">D</span>ominic <span class="text-viola-600">N</span>ewton <span class="text-viola-600">S</span>eung
-			</p>
-		</div>
+		<h1 class="whitespace-nowrap text-xl font-bold lg:text-[26px]">Dominic Newton Seung</h1>
 	</a>
 
 	<div class="flex flex-row items-center gap-2 md:gap-5">
